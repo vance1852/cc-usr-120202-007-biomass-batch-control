@@ -1,0 +1,173 @@
+{
+  "scenarioId": "biomass-batch-control-scenario-a",
+  "recordedAt": "2026-11-30T11:00:00.000Z",
+  "description": "生物质原料与装置资料的本地合成资料，只记录输入事实，不预设业务处理结果。",
+  "actors": [
+    {
+      "actorId": "actor-1",
+      "role": "warehouse_operator",
+      "label": "合成角色 1"
+    },
+    {
+      "actorId": "actor-2",
+      "role": "process_operator",
+      "label": "合成角色 2"
+    },
+    {
+      "actorId": "actor-3",
+      "role": "quality_reviewer",
+      "label": "合成角色 3"
+    }
+  ],
+  "devices": [
+    {
+      "deviceId": "biomass-batch-control-device-1",
+      "kind": "silo_level_sensor",
+      "epoch": "epoch-1",
+      "registeredAt": "2026-11-28T08:00:00.000Z"
+    },
+    {
+      "deviceId": "biomass-batch-control-device-2",
+      "kind": "conveyor_controller",
+      "epoch": "epoch-2",
+      "registeredAt": "2026-11-28T08:01:00.000Z"
+    },
+    {
+      "deviceId": "biomass-batch-control-device-3",
+      "kind": "reactor_controller",
+      "epoch": "epoch-3",
+      "registeredAt": "2026-11-28T08:02:00.000Z"
+    }
+  ],
+  "contracts": [
+    {
+      "contractId": "biomass-batch-control-contract-a",
+      "kind": "operating_scope",
+      "version": "v1",
+      "issuedAt": "2026-11-30T08:00:00.000Z",
+      "payload": {
+        "scope": "synthetic-a"
+      }
+    },
+    {
+      "contractId": "biomass-batch-control-contract-b",
+      "kind": "updated_boundary",
+      "version": "v2",
+      "issuedAt": "2026-11-30T09:15:00.000Z",
+      "payload": {
+        "scope": "synthetic-b"
+      }
+    }
+  ],
+  "messages": [
+    {
+      "envelopeId": "env-001",
+      "messageId": "msg-001",
+      "deviceId": "biomass-batch-control-device-1",
+      "deviceEpoch": "epoch-1",
+      "reportedBy": "actor-1",
+      "operation": "material_received",
+      "sequence": 1,
+      "observedAt": "2026-11-30T09:00:00.000Z",
+      "receivedAt": "2026-11-30T9:00:05.000Z",
+      "payload": {
+        "syntheticValue": 10,
+        "contractVersion": "v1"
+      }
+    },
+    {
+      "envelopeId": "env-002",
+      "messageId": "msg-002",
+      "deviceId": "biomass-batch-control-device-2",
+      "deviceEpoch": "epoch-2",
+      "reportedBy": "actor-2",
+      "operation": "transfer_observed",
+      "sequence": 2,
+      "observedAt": "2026-11-30T09:05:00.000Z",
+      "receivedAt": "2026-11-30T10:12:05.000Z",
+      "payload": {
+        "syntheticValue": 11,
+        "contractVersion": "v1"
+      }
+    },
+    {
+      "envelopeId": "env-003",
+      "messageId": "msg-003",
+      "deviceId": "biomass-batch-control-device-3",
+      "deviceEpoch": "epoch-3",
+      "reportedBy": "actor-3",
+      "operation": "feed_started",
+      "sequence": 3,
+      "observedAt": "2026-11-30T09:10:00.000Z",
+      "receivedAt": "2026-11-30T9:10:05.000Z",
+      "payload": {
+        "syntheticValue": 12,
+        "contractVersion": "v1"
+      }
+    },
+    {
+      "envelopeId": "env-004",
+      "messageId": "msg-004",
+      "deviceId": "biomass-batch-control-device-1",
+      "deviceEpoch": "epoch-1",
+      "reportedBy": "actor-1",
+      "operation": "recipe_applied",
+      "sequence": 4,
+      "observedAt": "2026-11-30T09:15:00.000Z",
+      "receivedAt": "2026-11-30T9:15:05.000Z",
+      "payload": {
+        "syntheticValue": 13,
+        "contractVersion": "v1"
+      }
+    },
+    {
+      "envelopeId": "env-005",
+      "messageId": "msg-005",
+      "deviceId": "biomass-batch-control-device-2",
+      "deviceEpoch": "epoch-2",
+      "reportedBy": "actor-2",
+      "operation": "sample_revised",
+      "sequence": 5,
+      "observedAt": "2026-11-30T09:20:00.000Z",
+      "receivedAt": "2026-11-30T9:20:05.000Z",
+      "payload": {
+        "syntheticValue": 14,
+        "contractVersion": "v2"
+      }
+    },
+    {
+      "envelopeId": "env-006",
+      "messageId": "msg-002",
+      "deviceId": "biomass-batch-control-device-3",
+      "deviceEpoch": "epoch-3",
+      "reportedBy": "actor-3",
+      "operation": "material_received",
+      "sequence": 6,
+      "observedAt": "2026-11-30T09:25:00.000Z",
+      "receivedAt": "2026-11-30T10:32:05.000Z",
+      "payload": {
+        "syntheticValue": 15,
+        "contractVersion": "v2"
+      }
+    },
+    {
+      "envelopeId": "env-007",
+      "messageId": "msg-007",
+      "deviceId": "biomass-batch-control-device-1",
+      "deviceEpoch": "epoch-1",
+      "reportedBy": "actor-1",
+      "operation": "transfer_observed",
+      "sequence": 7,
+      "observedAt": "2026-11-30T09:30:00.000Z",
+      "receivedAt": "2026-11-30T9:30:05.000Z",
+      "payload": {
+        "syntheticValue": 16,
+        "contractVersion": "v2"
+      }
+    }
+  ],
+  "notes": [
+    "申报批次、接纳决定、设备物料事实和产品依据互不替代。",
+    "所有人员、设施、设备、时间和数值均为本地合成。"
+  ]
+}
