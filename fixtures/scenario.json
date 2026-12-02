@@ -69,7 +69,7 @@
       "operation": "material_received",
       "sequence": 1,
       "observedAt": "2026-11-30T09:00:00.000Z",
-      "receivedAt": "2026-11-30T9:00:05.000Z",
+      "receivedAt": "2026-11-30T09:00:05.000Z",
       "payload": {
         "syntheticValue": 10,
         "contractVersion": "v1"
@@ -99,7 +99,7 @@
       "operation": "feed_started",
       "sequence": 3,
       "observedAt": "2026-11-30T09:10:00.000Z",
-      "receivedAt": "2026-11-30T9:10:05.000Z",
+      "receivedAt": "2026-11-30T09:10:05.000Z",
       "payload": {
         "syntheticValue": 12,
         "contractVersion": "v1"
@@ -114,7 +114,7 @@
       "operation": "recipe_applied",
       "sequence": 4,
       "observedAt": "2026-11-30T09:15:00.000Z",
-      "receivedAt": "2026-11-30T9:15:05.000Z",
+      "receivedAt": "2026-11-30T09:15:05.000Z",
       "payload": {
         "syntheticValue": 13,
         "contractVersion": "v1"
@@ -129,7 +129,7 @@
       "operation": "sample_revised",
       "sequence": 5,
       "observedAt": "2026-11-30T09:20:00.000Z",
-      "receivedAt": "2026-11-30T9:20:05.000Z",
+      "receivedAt": "2026-11-30T09:20:05.000Z",
       "payload": {
         "syntheticValue": 14,
         "contractVersion": "v2"
@@ -159,7 +159,7 @@
       "operation": "transfer_observed",
       "sequence": 7,
       "observedAt": "2026-11-30T09:30:00.000Z",
-      "receivedAt": "2026-11-30T9:30:05.000Z",
+      "receivedAt": "2026-11-30T09:30:05.000Z",
       "payload": {
         "syntheticValue": 16,
         "contractVersion": "v2"
