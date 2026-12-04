@@ -1,0 +1,117 @@
+{
+  "contract": {
+    "buffer": "H2",
+    "sharedConveyor": "V",
+    "transferWindow": [
+      23,
+      29
+    ],
+    "maxOneTransfer": true,
+    "A": {
+      "mustFinish": "existing-lot",
+      "allowSplitAfterConsent": true
+    },
+    "B": {
+      "maySubstitute": true,
+      "needsBefore": 29
+    }
+  },
+  "before": [
+    {
+      "at": 17,
+      "kind": "material-entered",
+      "object": "H2",
+      "subject": "A"
+    },
+    {
+      "at": 21,
+      "kind": "late-sample-received",
+      "object": "H2",
+      "subject": "A"
+    },
+    {
+      "at": 22,
+      "kind": "actual-consumption-confirmed",
+      "object": "V",
+      "subject": "A"
+    },
+    {
+      "at": 23,
+      "kind": "next-intake-asked",
+      "object": "V",
+      "subject": "B"
+    },
+    {
+      "at": 23,
+      "kind": "alternate-eligible",
+      "object": "H1",
+      "subject": "B"
+    }
+  ],
+  "branches": [
+    [
+      {
+        "at": 23,
+        "kind": "hold-buffer-accepted",
+        "object": "H2",
+        "subject": "A"
+      },
+      {
+        "at": 24,
+        "kind": "alternate-accepted",
+        "object": "H1",
+        "subject": "B"
+      },
+      {
+        "at": 27,
+        "kind": "actual-transfer",
+        "object": "V",
+        "subject": "B"
+      },
+      {
+        "at": 29,
+        "kind": "actual-consumption-confirmed",
+        "object": "H2",
+        "subject": "A"
+      },
+      {
+        "at": 30,
+        "kind": "new-intake-check",
+        "object": "V",
+        "subject": "C"
+      }
+    ],
+    [
+      {
+        "at": 23,
+        "kind": "finish-later-accepted",
+        "object": "H2",
+        "subject": "A"
+      },
+      {
+        "at": 24,
+        "kind": "actual-part-release",
+        "object": "H2",
+        "subject": "A"
+      },
+      {
+        "at": 25,
+        "kind": "actual-transfer",
+        "object": "V",
+        "subject": "B"
+      },
+      {
+        "at": 28,
+        "kind": "new-part-consumed",
+        "object": "H2",
+        "subject": "B"
+      },
+      {
+        "at": 30,
+        "kind": "new-intake-check",
+        "object": "V",
+        "subject": "C"
+      }
+    ]
+  ]
+}
