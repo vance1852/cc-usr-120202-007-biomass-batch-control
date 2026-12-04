@@ -60,105 +60,214 @@
     }
   ],
   "branches": [
+    {
+      "observed": [
+        [
+          23,
+          "A-keeps-confirmed-window",
+          "A",
+          "V"
+        ],
+        [
+          24,
+          "B-accepts-later-H1",
+          "B",
+          "V",
+          [
+            34,
+            36
+          ]
+        ],
+        [
+          27,
+          "actual-transfer-and-receipt",
+          "A",
+          "H2",
+          5
+        ],
+        [
+          29,
+          "actual-window-release",
+          "store",
+          "V"
+        ],
+        [
+          32,
+          "B-receives-direct-H1-at-its-staging",
+          "store",
+          "H1",
+          4
+        ],
+        [
+          33,
+          "B-cancels-unused-V-with-receipt",
+          "B",
+          "V"
+        ],
+        [
+          34,
+          "C-actual-transfer",
+          "C",
+          "V",
+          4
+        ]
+      ],
+      "expected": "A 原窗实结，B 原窗办不到，后续经独立实际收货取消未用输送预约，C 仍可原窗实际接入。"
+    },
+    {
+      "observed": [
+        [
+          23,
+          "A-signs-late-V-slot",
+          "A",
+          "V",
+          [
+            34,
+            36
+          ]
+        ],
+        [
+          24,
+          "actual-H2-four-unit-release",
+          "store",
+          "H2",
+          4
+        ],
+        [
+          25,
+          "actual-transfer-and-receipt",
+          "B",
+          "H2",
+          4
+        ],
+        [
+          31,
+          "verify-A-five-still-held-for-closeout",
+          "store",
+          "H2",
+          5
+        ],
+        [
+          33,
+          "C-actual-later-window-accepted",
+          "C",
+          "V",
+          [
+            38,
+            40
+          ]
+        ],
+        [
+          34,
+          "actual-transfer-and-receipt",
+          "A",
+          "H2",
+          5
+        ],
+        [
+          38,
+          "C-actual-transfer",
+          "C",
+          "V",
+          4
+        ]
+      ],
+      "expected": "B 原窗实际收到已释放份额，A 的五单位保留到后窗补做并占用下一轮，C 因此签改期。"
+    }
+  ],
+  "sharedOperationalFacts": {
+    "V": {
+      "sharedRoutes": [
+        "H2-A",
+        "H2-B",
+        "H1-B"
+      ],
+      "current": [
+        23,
+        29
+      ],
+      "oneTransfer": true,
+      "next": [
+        34,
+        36
+      ],
+      "later": [
+        38,
+        40
+      ]
+    },
+    "H2": {
+      "actualBalance": 9,
+      "heldForA": 5,
+      "canDivideOnlyAfterAConsent": true
+    },
+    "H1": {
+      "independentSource": true,
+      "BEligibleUnits": 4,
+      "actualReleaseAfterSamplingAt": 32
+    },
+    "A": {
+      "finishDeadline": 29,
+      "mustUseVToMoveFinalFive": true,
+      "alternateWindow": [
+        34,
+        36
+      ]
+    },
+    "B": {
+      "deadline": 29,
+      "alternative": [
+        34,
+        36
+      ]
+    },
+    "C": {
+      "needsV": true,
+      "deadline": 35,
+      "canSignLater": [
+        38,
+        40
+      ]
+    }
+  },
+  "commonFollowup": [
     [
-      {
-        "at": 23,
-        "kind": "hold-buffer-accepted",
-        "object": "H2",
-        "subject": "A"
-      },
-      {
-        "at": 24,
-        "kind": "alternate-accepted",
-        "object": "H1",
-        "subject": "B"
-      },
-      {
-        "at": 27,
-        "kind": "actual-transfer",
-        "object": "V",
-        "subject": "B"
-      },
-      {
-        "at": 29,
-        "kind": "actual-consumption-confirmed",
-        "object": "H2",
-        "subject": "A"
-      },
-      {
-        "at": 30,
-        "kind": "new-intake-check",
-        "object": "V",
-        "subject": "C"
-      },
-      {
-        "at": 31,
-        "kind": "field-inspection",
-        "object": "H2",
-        "subject": "actually-empty"
-      },
-      {
-        "at": 32,
-        "kind": "source-sample-confirmed",
-        "object": "H1",
-        "subject": "4-units-pass"
-      },
-      {
-        "at": 33,
-        "kind": "intake-accepted",
-        "object": "C",
-        "subject": "V-34"
-      }
+      23,
+      "common-V-window-opens",
+      "store",
+      "V"
     ],
     [
-      {
-        "at": 23,
-        "kind": "finish-later-accepted",
-        "object": "H2",
-        "subject": "A"
-      },
-      {
-        "at": 24,
-        "kind": "actual-part-release",
-        "object": "H2",
-        "subject": "A"
-      },
-      {
-        "at": 25,
-        "kind": "actual-transfer",
-        "object": "V",
-        "subject": "B"
-      },
-      {
-        "at": 28,
-        "kind": "new-part-consumed",
-        "object": "H2",
-        "subject": "B"
-      },
-      {
-        "at": 30,
-        "kind": "new-intake-check",
-        "object": "V",
-        "subject": "C"
-      },
-      {
-        "at": 31,
-        "kind": "field-inspection",
-        "object": "H2",
-        "subject": "actually-empty"
-      },
-      {
-        "at": 32,
-        "kind": "source-sample-confirmed",
-        "object": "H1",
-        "subject": "4-units-pass"
-      },
-      {
-        "at": 33,
-        "kind": "intake-deferred-and-accepted",
-        "object": "C",
-        "subject": "V-36"
-      }
+      29,
+      "same-contract-closure-query",
+      "desk",
+      "A+B"
+    ],
+    [
+      30,
+      "late-branch-check",
+      "C",
+      "V"
+    ],
+    [
+      32,
+      "H1-sample-and-count-confirmed",
+      "store",
+      "H1",
+      4
+    ],
+    [
+      34,
+      "actual-intake-at-original-window",
+      "C",
+      "V"
+    ],
+    [
+      38,
+      "actual-intake-at-later-window",
+      "C",
+      "V"
     ]
-  ]
+  ],
+  "sampleFormat": "同一组合成时钟。每条办理分别接收共同前序及 commonFollowup，数组为时间、动作、来源、对象、可选证据。"
 }
