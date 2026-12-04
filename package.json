@@ -8,6 +8,8 @@
   },
   "scripts": {
     "check": "node src/check-scenario.mjs fixtures/scenario.json",
+    "replay": "node src/replay-handover.mjs handover-scenario.json",
+    "demo": "node src/demo.mjs",
     "test": "node --test"
   }
 }
