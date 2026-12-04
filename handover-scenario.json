@@ -9,11 +9,22 @@
     "maxOneTransfer": true,
     "A": {
       "mustFinish": "existing-lot",
-      "allowSplitAfterConsent": true
+      "allowSplitAfterConsent": true,
+      "remainingUnits": 5,
+      "priorCommitted": true
     },
     "B": {
       "maySubstitute": true,
-      "needsBefore": 29
+      "needsBefore": 29,
+      "needs": 4,
+      "replacement": "H1",
+      "destination": "shift-b",
+      "acceptedUntil": 29
+    },
+    "C": {
+      "needs": 4,
+      "onlyContract": "V",
+      "latest": 35
     }
   },
   "before": [
@@ -79,6 +90,24 @@
         "kind": "new-intake-check",
         "object": "V",
         "subject": "C"
+      },
+      {
+        "at": 31,
+        "kind": "field-inspection",
+        "object": "H2",
+        "subject": "actually-empty"
+      },
+      {
+        "at": 32,
+        "kind": "source-sample-confirmed",
+        "object": "H1",
+        "subject": "4-units-pass"
+      },
+      {
+        "at": 33,
+        "kind": "intake-accepted",
+        "object": "C",
+        "subject": "V-34"
       }
     ],
     [
@@ -111,6 +140,24 @@
         "kind": "new-intake-check",
         "object": "V",
         "subject": "C"
+      },
+      {
+        "at": 31,
+        "kind": "field-inspection",
+        "object": "H2",
+        "subject": "actually-empty"
+      },
+      {
+        "at": 32,
+        "kind": "source-sample-confirmed",
+        "object": "H1",
+        "subject": "4-units-pass"
+      },
+      {
+        "at": 33,
+        "kind": "intake-deferred-and-accepted",
+        "object": "C",
+        "subject": "V-36"
       }
     ]
   ]
